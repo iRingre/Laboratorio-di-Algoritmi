@@ -1,16 +1,25 @@
+import random
+import sys
+import time
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+TEST_DATA_DIR = Path(__file__).resolve().parent / "test_data"
+sys.path.insert(0, str(PROJECT_ROOT))
+
 from src.ABR_booleano import ABR as ABRbooleano
 from src.ABR_lista import ABR as ABRlist
 from src.ABR_normale import ABR as ABRnorm
-import random
-import time
+
 
 if __name__ == "__main__":
+    TEST_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     n = 10
     ripetuti = 100
     test = 1000
     
-    with open("./test_data/test_normale.txt", "w", encoding="utf-8") as file:
+    with open(TEST_DATA_DIR / "test_normale.txt", "w", encoding="utf-8") as file:
         for _ in range(test):
             for _ in range(ripetuti):
                 tnorm = ABRnorm()
@@ -24,7 +33,7 @@ if __name__ == "__main__":
         file.close()
 
     n = 10
-    with open("./test_data/test_booleano.txt", "w", encoding="utf-8") as file:
+    with open(TEST_DATA_DIR / "test_booleano.txt", "w", encoding="utf-8") as file:
         for _ in range(test):
             for _ in range(ripetuti):
                 tbool = ABRbooleano()
@@ -38,7 +47,7 @@ if __name__ == "__main__":
         file.close()
 
     n = 10
-    with open("./test_data/test_array.txt", "w", encoding="utf-8") as file:
+    with open(TEST_DATA_DIR / "test_array.txt", "w", encoding="utf-8") as file:
         for _ in range(test):
             for _ in range(ripetuti):
                 tlist = ABRlist()
