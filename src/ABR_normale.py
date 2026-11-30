@@ -26,7 +26,7 @@ class ABR:
                     cur.sx = nuovo
                     return
                 cur = cur.sx
-            else:  # chiave >= cur.chiave: i duplicati vanno a destra
+            else:
                 if cur.dx is None:
                     cur.dx = nuovo
                     return

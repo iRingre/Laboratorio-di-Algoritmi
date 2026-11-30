@@ -38,8 +38,8 @@ class ABR:
                 sx_dx = False
             else:
                 sx_dx = curn.dupl
-                curn.change() #i duplicati della chiave vanno una volta a sinistra e una volta a destra
-
+                curn.change() 
+                
             if sx_dx == True:
                 curn = curn.sx
             else: curn = curn.dx
