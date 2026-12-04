@@ -29,8 +29,8 @@ if __name__ == "__main__":
                 tnorm = ABRnorm()
                 tbool = ABRbooleano()
                 tlist = ABRlist()
-                for _ in range(n):
-                    valori.append(random.randint(0,10000))
+                #for _ in range(n):
+                valori=random.sample(range(0,10000),n)
 
                 start = time.perf_counter()
                 for valore in valori:
