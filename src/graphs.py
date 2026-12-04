@@ -13,10 +13,10 @@ BENCHMARK_FILES = {
     "ABR booleano": "benchmark_inserimento_random_booleano.txt",
     "ABR con lista": "benchmark_inserimento_random_list.txt",
 }
-BENCHMARK_FILES_CRESCENTI = {
-    "ABR normale": "benchmark_inserimento_crescente_normale.txt",
-    "ABR booleano": "benchmark_inserimento_crescente_booleano.txt",
-    "ABR con lista": "benchmark_inserimento_crescente_list.txt",
+BENCHMARK_FILES_UGUALI = {
+    "ABR normale": "benchmark_inserimento_uguali_normale.txt",
+    "ABR booleano": "benchmark_inserimento_uguali_booleano.txt",
+    "ABR con lista": "benchmark_inserimento_uguali_list.txt",
 }
 BENCHMARK_SCENARIOS = {
     "random": (
@@ -24,10 +24,10 @@ BENCHMARK_SCENARIOS = {
         "benchmark_inserimento_random.png",
         "Confronto dei tempi di inserimento negli ABR (valori casuali)",
     ),
-    "crescente": (
-        BENCHMARK_FILES_CRESCENTI,
-        "benchmark_inserimento_crescente.png",
-        "Confronto dei tempi di inserimento negli ABR (valori crescenti)",
+    "uguali": (
+        BENCHMARK_FILES_UGUALI,
+        "benchmark_inserimento_uguali.png",
+        "Confronto dei tempi di inserimento negli ABR (valori tutti uguali)",
     ),
 }
 BENCHMARK_LINE = re.compile(

@@ -16,9 +16,9 @@ if __name__ == "__main__":
     TEST_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     n = 10
-    p = 10
-    ripetuti = 100
-    test = 50
+    p = 5
+    ripetuti = 1000
+    test = 500
 
     with open(TEST_DATA_DIR / "benchmark_inserimento_random_normale.txt", "w", encoding="utf-8") as file_normale, \
      open(TEST_DATA_DIR / "benchmark_inserimento_random_booleano.txt", "w", encoding="utf-8") as file_booleano, \
@@ -56,19 +56,21 @@ if __name__ == "__main__":
 
 
     n = 10
-    with open(TEST_DATA_DIR / "benchmark_inserimento_crescente_normale.txt", "w", encoding="utf-8") as file_normale, \
-     open(TEST_DATA_DIR / "benchmark_inserimento_crescente_booleano.txt", "w", encoding="utf-8") as file_booleano, \
-     open(TEST_DATA_DIR / "benchmark_inserimento_crescente_list.txt", "w", encoding="utf-8") as file_lista:
+    p = 10
+    ripetuti = 100
+    test = 250
+    with open(TEST_DATA_DIR / "benchmark_inserimento_uguali_normale.txt", "w", encoding="utf-8") as file_normale, \
+     open(TEST_DATA_DIR / "benchmark_inserimento_uguali_booleano.txt", "w", encoding="utf-8") as file_booleano, \
+     open(TEST_DATA_DIR / "benchmark_inserimento_uguali_list.txt", "w", encoding="utf-8") as file_lista:
         for _ in range(test):
             for _ in range(ripetuti):
-                valori = []
                 tnorm = ABRnorm()
                 tbool = ABRbooleano()
                 tlist = ABRlist()
-                val = 0
+                valori = []
+                val = 1
                 for _ in range(n):
                     valori.append(val)
-                    val +=1
 
                 start = time.perf_counter()
                 for valore in valori:
