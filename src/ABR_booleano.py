@@ -8,9 +8,7 @@ class Node:
         self.dupl = False
 
     def change(self):
-            if self.dupl == False:
-                self.dupl = True
-            else: self.dupl = False
+            self.dupl = not self.dupl
 
     
 class ABR:
@@ -86,7 +84,6 @@ class ABR:
 if __name__ == "__main__":
     import random
     import libs
-    import visualizza
 
     t = ABR()
 
@@ -96,4 +93,3 @@ if __name__ == "__main__":
 
     libs.inorder(t.radice)
     print(libs.altezza(t))
-    visualizza.disegna_matplotlib(t)

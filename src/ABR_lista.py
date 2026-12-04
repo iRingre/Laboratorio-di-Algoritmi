@@ -3,6 +3,7 @@ class Nodo:
         self.chiave = chiave
         self.sx = None
         self.dx = None
+        self.p = None
         self.lista = []
 
 
@@ -14,26 +15,28 @@ class ABR:
     def insert(self, chiave):
         """Inserisce la chiave le occorrenze duplicate sono conservate in una lista."""
         nuovo = Nodo(chiave)
-        self.n += 1
-        if self.radice is None:
-            self.radice = nuovo
-            return
-
-        cur = self.radice
-        while True:
-            if chiave == cur.chiave:
-                cur.lista.append(nuovo)
+        padre = None
+        corrente = self.radice
+        while corrente is not None:
+            padre = corrente
+            if chiave == corrente.chiave:
+                nuovo.p = corrente
+                corrente.lista.append(nuovo)
+                self.n += 1
                 return
-            if chiave < cur.chiave:
-                if cur.sx is None:
-                    cur.sx = nuovo
-                    return
-                cur = cur.sx
+            if chiave < corrente.chiave:
+                corrente = corrente.sx
             else:
-                if cur.dx is None:
-                    cur.dx = nuovo
-                    return
-                cur = cur.dx
+                corrente = corrente.dx
+
+        nuovo.p = padre
+        if padre is None:
+            self.radice = nuovo
+        elif chiave < padre.chiave:
+            padre.sx = nuovo
+        else:
+            padre.dx = nuovo
+        self.n += 1
 
     def delete(self, chiave):
         """Elimina UNA occorrenza della chiave. Restituisce True se eliminata."""
@@ -58,9 +61,13 @@ class ABR:
                 succ = succ.sx
             cur.chiave = succ.chiave
             cur.lista = succ.lista
+            for duplicato in cur.lista:
+                duplicato.p = cur
             parent, cur = parent_succ, succ
 
         figlio = cur.sx if cur.sx is not None else cur.dx
+        if figlio is not None:
+            figlio.p = parent
         if parent is None:
             self.radice = figlio
         elif parent.sx is cur:
@@ -74,7 +81,6 @@ class ABR:
 if __name__ == "__main__":
     import random
     import libs
-    import visualizza
 
     t = ABR()
 
@@ -82,4 +88,3 @@ if __name__ == "__main__":
         t.insert(random.randint(0, 5))
 
     print(libs.altezza(t))
-    visualizza.disegna_matplotlib(t)
