@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK_DIR = PROJECT_ROOT / "tests" / "benchmark_data"
+GRAPH_OUTPUT_DIR = PROJECT_ROOT / "tests" / "graphs"
 BENCHMARK_FILES_RANDOM = {
     "ABR normale": "benchmark_inserimento_random_normale.txt",
     "ABR booleano": "benchmark_inserimento_random_booleano.txt",
@@ -115,7 +116,7 @@ def crea_grafico(cartella_dati=BENCHMARK_DIR, file_output=None, scenario="random
 
     file_benchmark, nome_output, titolo, etichetta_x = BENCHMARK_SCENARIOS[scenario]
     if file_output is None:
-        file_output = cartella_dati / nome_output
+        file_output = GRAPH_OUTPUT_DIR / nome_output
     else:
         file_output = Path(file_output)
 
@@ -142,6 +143,11 @@ def crea_grafico(cartella_dati=BENCHMARK_DIR, file_output=None, scenario="random
     fig.savefig(file_output, dpi=150)
     plt.close(fig)
     return file_output
+
+def crea_tutti_graphs():
+    for scenario in BENCHMARK_SCENARIOS:
+        percorso_grafico = crea_grafico(scenario=scenario)
+        print(f"Grafico salvato in: {percorso_grafico}")
 
 
 if __name__ == "__main__":

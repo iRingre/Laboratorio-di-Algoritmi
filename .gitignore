@@ -18,6 +18,7 @@ htmlcov/
 .mypy_cache/
 test_data/
 benchmark_data/
+graphs/
 
 # ---------- Jupyter ----------
 .ipynb_checkpoints/
