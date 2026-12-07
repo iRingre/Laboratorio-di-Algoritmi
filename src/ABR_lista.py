@@ -44,6 +44,13 @@ class ABR:
             padre.dx = nuovo
         self.n += 1
 
+    def cerca_tutte(self, chiave):
+        """Restituisce il numero totale di occorrenze della chiave."""
+        nodo = libs.search(self, chiave)
+        if nodo is None:
+            return 0
+        return 1 + len(nodo.lista)
+
     def delete(self, chiave):
         """Elimina UNA occorrenza della chiave. Restituisce True se eliminata."""
         parent = None

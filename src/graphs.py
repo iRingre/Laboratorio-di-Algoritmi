@@ -28,6 +28,16 @@ BENCHMARK_FILES_DELETE_UGUALI = {
     "ABR booleano": "benchmark_delete_uguali_booleano.txt",
     "ABR con lista": "benchmark_delete_uguali_list.txt",
 }
+BENCHMARK_FILES_CERCA_RANDOM = {
+    "ABR normale": "benchmark_cerca_tutte_random_normale.txt",
+    "ABR booleano": "benchmark_cerca_tutte_random_booleano.txt",
+    "ABR con lista": "benchmark_cerca_tutte_random_list.txt",
+}
+BENCHMARK_FILES_CERCA_UGUALI = {
+    "ABR normale": "benchmark_cerca_tutte_uguali_normale.txt",
+    "ABR booleano": "benchmark_cerca_tutte_uguali_booleano.txt",
+    "ABR con lista": "benchmark_cerca_tutte_uguali_list.txt",
+}
 BENCHMARK_SCENARIOS = {
     "random": (
         BENCHMARK_FILES_RANDOM,
@@ -52,6 +62,18 @@ BENCHMARK_SCENARIOS = {
         "benchmark_delete_uguali.png",
         "Confronto dei tempi di cancellazione negli ABR (valori tutti uguali)",
         "Numero di valori cancellati",
+    ),
+    "cerca_tutte_random": (
+        BENCHMARK_FILES_CERCA_RANDOM,
+        "benchmark_cerca_tutte_random.png",
+        "Confronto dei tempi di cerca_tutte negli ABR (valori casuali)",
+        "Numero di operazioni di ricerca",
+    ),
+    "cerca_tutte_uguali": (
+        BENCHMARK_FILES_CERCA_UGUALI,
+        "benchmark_cerca_tutte_uguali.png",
+        "Confronto dei tempi di cerca_tutte negli ABR (valori tutti uguali)",
+        "Numero di operazioni di ricerca",
     ),
 }
 BENCHMARK_LINE = re.compile(

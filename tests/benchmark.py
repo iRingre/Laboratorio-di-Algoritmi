@@ -179,6 +179,96 @@ def benchmark_insert_uguale(n=int, p = int, ripetuti = int, benchmark= int):
             n += p
 
 
+def benchmark_cerca_tutte_random(n=10, p=10, ripetuti=20, benchmark=25):
+    BENCHMARK_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_random_normale.txt", "w", encoding="utf-8") as file_normale, \
+     open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_random_booleano.txt", "w", encoding="utf-8") as file_booleano, \
+     open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_random_list.txt", "w", encoding="utf-8") as file_lista:
+        for _ in range(benchmark):
+            for _ in range(ripetuti):
+                valori = []
+                tnorm = ABRnorm()
+                tbool = ABRbooleano()
+                tlist = ABRlist()
+                for _ in range(n):
+                    valori.append(random.randint(0, 10000))
+
+                for valore in valori:
+                    tnorm.insert(valore)
+                for valore in valori:
+                    tbool.insert(valore)
+                for valore in valori:
+                    tlist.insert(valore)
+
+                start = time.perf_counter()
+                for valore in valori:
+                    tnorm.cerca_tutte(valore)
+                end = time.perf_counter()
+                length_norm = end - start
+
+                start = time.perf_counter()
+                for valore in valori:
+                    tbool.cerca_tutte(valore)
+                end = time.perf_counter()
+                length_bool = end - start
+
+                start = time.perf_counter()
+                for valore in valori:
+                    tlist.cerca_tutte(valore)
+                end = time.perf_counter()
+                length_list = end - start
+
+                file_normale.write("TEMPO: [" + str(length_norm) + "] VALORI: [" + str(n) + "] \n")
+                file_booleano.write("TEMPO: [" + str(length_bool) + "] VALORI: [" + str(n) + "] \n")
+                file_lista.write("TEMPO: [" + str(length_list) + "] VALORI: [" + str(n) + "] \n")
+            n += p
+
+
+def benchmark_cerca_tutte_uguali(n=10, p=10, ripetuti=5, benchmark=20):
+    BENCHMARK_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_uguali_normale.txt", "w", encoding="utf-8") as file_normale, \
+     open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_uguali_booleano.txt", "w", encoding="utf-8") as file_booleano, \
+     open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_uguali_list.txt", "w", encoding="utf-8") as file_lista:
+        for _ in range(benchmark):
+            for _ in range(ripetuti):
+                valori = []
+                tnorm = ABRnorm()
+                tbool = ABRbooleano()
+                tlist = ABRlist()
+                for _ in range(n):
+                    valori.append(1)
+
+                for valore in valori:
+                    tnorm.insert(valore)
+                for valore in valori:
+                    tbool.insert(valore)
+                for valore in valori:
+                    tlist.insert(valore)
+
+                start = time.perf_counter()
+                for valore in valori:
+                    tnorm.cerca_tutte(valore)
+                end = time.perf_counter()
+                length_norm = end - start
+
+                start = time.perf_counter()
+                for valore in valori:
+                    tbool.cerca_tutte(valore)
+                end = time.perf_counter()
+                length_bool = end - start
+
+                start = time.perf_counter()
+                for valore in valori:
+                    tlist.cerca_tutte(valore)
+                end = time.perf_counter()
+                length_list = end - start
+
+                file_normale.write("TEMPO: [" + str(length_norm) + "] VALORI: [" + str(n) + "] \n")
+                file_booleano.write("TEMPO: [" + str(length_bool) + "] VALORI: [" + str(n) + "] \n")
+                file_lista.write("TEMPO: [" + str(length_list) + "] VALORI: [" + str(n) + "] \n")
+            n += p
+
+
 if __name__ == "__main__":
     BENCHMARK_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -186,3 +276,5 @@ if __name__ == "__main__":
     benchmark_insert_uguale(10,10,100,100)
     benchmark_delete_random(10,10,100,100)
     benchmark_delete_uguali(10,10,100,100)
+    benchmark_cerca_tutte_random()
+    benchmark_cerca_tutte_uguali()
