@@ -21,17 +21,6 @@ def postorder(root):
     postorder(root.dx)
     print(root.chiave)
 
-def trapianta(t, u, v):
-    """Sostituisce il sottoalbero con radice u con quello con radice v."""
-    if u.p is None:
-        t.radice = v
-    elif u is u.p.sx:
-        u.p.sx = v
-    else:
-        u.p.dx = v
-    if v is not None:
-        v.p = u.p
-
 def minimo(x):
     """Nodo con chiave minima nel sottoalbero di x."""
     while x.sx is not None:
