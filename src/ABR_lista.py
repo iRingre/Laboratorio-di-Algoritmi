@@ -1,3 +1,9 @@
+if __package__:
+    from . import libs
+else:
+    import libs
+
+
 class Nodo:
     def __init__(self, chiave):
         self.chiave = chiave
@@ -54,16 +60,12 @@ class ABR:
             return True
 
         if cur.sx is not None and cur.dx is not None:
-            parent_succ = cur
-            succ = cur.dx
-            while succ.sx is not None:
-                parent_succ = succ
-                succ = succ.sx
+            succ = libs.successore(cur)
             cur.chiave = succ.chiave
             cur.lista = succ.lista
             for duplicato in cur.lista:
                 duplicato.p = cur
-            parent, cur = parent_succ, succ
+            parent, cur = succ.p, succ
 
         figlio = cur.sx if cur.sx is not None else cur.dx
         if figlio is not None:

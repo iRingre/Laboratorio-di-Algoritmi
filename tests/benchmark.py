@@ -182,7 +182,7 @@ def benchmark_insert_uguale(n=int, p = int, ripetuti = int, benchmark= int):
 if __name__ == "__main__":
     BENCHMARK_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    benchmark_insert_random(10,10,100,100)
-    benchmark_insert_uguale(10,10,100,50)
+    benchmark_insert_random(10,10,300,100)
+    benchmark_insert_uguale(10,10,100,100)
     benchmark_delete_random(10,10,100,100)
     benchmark_delete_uguali(10,10,100,100)
