@@ -46,6 +46,26 @@ SCENARI = {
         "Tempo di cerca_tutte negli ABR (valori tutti uguali)",
         "Numero di operazioni di ricerca",
     ),
+    "altezza_random": (
+        "benchmark_altezza_random",
+        "Altezza degli ABR (valori casuali)",
+        "Numero di valori inseriti",
+    ),
+    "altezza_uguali": (
+        "benchmark_altezza_uguali",
+        "Altezza degli ABR (valori tutti uguali)",
+        "Numero di valori inseriti",
+    ),
+    "memoria_random": (
+        "benchmark_memoria_random",
+        "Memoria occupata dagli ABR (valori casuali)",
+        "Numero di valori inseriti",
+    ),
+    "memoria_uguali": (
+        "benchmark_memoria_uguali",
+        "Memoria occupata dagli ABR (valori tutti uguali)",
+        "Numero di valori inseriti",
+    ),
 }
 
 
@@ -108,7 +128,12 @@ def crea_grafico(scenario="random", cartella_dati=BENCHMARK_DIR):
 
     asse.set_title(titolo)
     asse.set_xlabel(etichetta_x)
-    asse.set_ylabel("Tempo (s)")
+    if "altezza" in prefisso:
+        asse.set_ylabel("Altezza (cumulativa)")
+    elif "memoria" in prefisso:
+        asse.set_ylabel("Memoria (byte, cumulativa)")
+    else:
+        asse.set_ylabel("Tempo (s)")
     asse.grid(True, alpha=0.3)
     asse.legend()
     fig.tight_layout()
