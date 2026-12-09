@@ -14,7 +14,7 @@ from src.ABR_normale import ABR as ABRnorm
 from src.graphs import crea_tutti_graphs
 
 
-def benchmark_insert_random(n = 10, p = 10, ripetuti = 1000, benchmark = int):
+def benchmark_insert_random(n = 10, p = 10, ripetuti = 500, benchmark = int):
     """Parametri: `n` numero di valori che inizialmente verrano inseriti, successivamente implementati di `p`, `ripetuti` numero di ripetizioni di ogni inserimento con `n` valori, `benchmark` numero totale di benchmarck che andranno eseguiti
     \nfinzione che si occupa di srivere nei file `benchmark_inserimento_random_xxx.txt` il tempo di inserimento di `n` valori nelle varie impelementazioni di alberi binari.\n
     I valori 
@@ -22,7 +22,7 @@ def benchmark_insert_random(n = 10, p = 10, ripetuti = 1000, benchmark = int):
     with open(BENCHMARK_DATA_DIR / "benchmark_inserimento_random_normale.txt", "w", encoding="utf-8") as file_normale, \
      open(BENCHMARK_DATA_DIR / "benchmark_inserimento_random_booleano.txt", "w", encoding="utf-8") as file_booleano, \
      open(BENCHMARK_DATA_DIR / "benchmark_inserimento_random_list.txt", "w", encoding="utf-8") as file_lista:
-        for _ in tqdm(range(benchmark), desc="Benchmark inserimento random"):
+        for _ in tqdm(range(benchmark), desc="Inserimento valori casuali"):
             for _ in range(ripetuti):
                 valori = []
                 tnorm = ABRnorm()
@@ -59,7 +59,7 @@ def benchmark_delete_random(n=10, p=10, ripetuti=100, benchmark=int):
     with open(BENCHMARK_DATA_DIR / "benchmark_delete_random_normale.txt", "w", encoding="utf-8") as file_normale, \
      open(BENCHMARK_DATA_DIR / "benchmark_delete_random_booleano.txt", "w", encoding="utf-8") as file_booleano, \
      open(BENCHMARK_DATA_DIR / "benchmark_delete_random_list.txt", "w", encoding="utf-8") as file_lista:
-        for _ in tqdm(range(benchmark), desc="Benchmark delete random"):
+        for _ in tqdm(range(benchmark), desc="Eliminazione valori casuali"):
             for _ in range(ripetuti):
                 valori = []
                 tnorm = ABRnorm()
@@ -104,7 +104,7 @@ def benchmark_delete_uguali(n=10, p=10, ripetuti=100, benchmark=int):
     with open(BENCHMARK_DATA_DIR / "benchmark_delete_uguali_normale.txt", "w", encoding="utf-8") as file_normale, \
      open(BENCHMARK_DATA_DIR / "benchmark_delete_uguali_booleano.txt", "w", encoding="utf-8") as file_booleano, \
      open(BENCHMARK_DATA_DIR / "benchmark_delete_uguali_list.txt", "w", encoding="utf-8") as file_lista:
-        for _ in tqdm(range(benchmark), desc="Benchmark delete uguali"):
+        for _ in tqdm(range(benchmark), desc="Eliminazione valori uguali"):
             for _ in range(ripetuti):
                 valori = []
                 tnorm = ABRnorm()
@@ -148,7 +148,7 @@ def benchmark_insert_uguale(n=10, p = 10, ripetuti = 100, benchmark= int):
     with open(BENCHMARK_DATA_DIR / "benchmark_inserimento_uguali_normale.txt", "w", encoding="utf-8") as file_normale, \
      open(BENCHMARK_DATA_DIR / "benchmark_inserimento_uguali_booleano.txt", "w", encoding="utf-8") as file_booleano, \
      open(BENCHMARK_DATA_DIR / "benchmark_inserimento_uguali_list.txt", "w", encoding="utf-8") as file_lista:
-        for _ in tqdm(range(benchmark), desc="Benchmark inserimento valori uguali"):
+        for _ in tqdm(range(benchmark), desc="Inserimento valori uguali"):
             for _ in range(ripetuti):
                 tnorm = ABRnorm()
                 tbool = ABRbooleano()
@@ -186,7 +186,7 @@ def benchmark_cerca_tutte_random(n=10, p=10, ripetuti=100, benchmark=int):
     with open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_random_normale.txt", "w", encoding="utf-8") as file_normale, \
      open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_random_booleano.txt", "w", encoding="utf-8") as file_booleano, \
      open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_random_list.txt", "w", encoding="utf-8") as file_lista:
-        for _ in tqdm(range(benchmark), desc="Benchmark ricerca tuttii valori uguali a chiave random"):
+        for _ in tqdm(range(benchmark), desc="Ricerca di tutte le occorrenze casuali"):
             for _ in range(ripetuti):
                 valori = []
                 tnorm = ABRnorm()
@@ -231,7 +231,7 @@ def benchmark_cerca_tutte_uguali(n=10, p=10, ripetuti=100, benchmark=int):
     with open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_uguali_normale.txt", "w", encoding="utf-8") as file_normale, \
      open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_uguali_booleano.txt", "w", encoding="utf-8") as file_booleano, \
      open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_uguali_list.txt", "w", encoding="utf-8") as file_lista:
-        for i in tqdm(range(benchmark), desc="Benchmark ricerca tutti i valori uguali a chiave uguali"):
+        for _ in tqdm(range(benchmark), desc="Ricerca di tutte le occorrenze uguali"):
             for _ in range(ripetuti):
                 valori = []
                 tnorm = ABRnorm()
@@ -276,14 +276,16 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--benchmark", type=int, default=50)
+    parser.add_argument("--n", type=int, default=1000)
     args = parser.parse_args()
 
+    num =(int) (args.n/10)
+
     BENCHMARK_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    benchmark_insert_random(benchmark=args.benchmark)
-    benchmark_insert_uguale(benchmark=args.benchmark)
-    benchmark_delete_random(benchmark=args.benchmark)
-    benchmark_delete_uguali(benchmark=args.benchmark)
-    benchmark_cerca_tutte_random(benchmark=args.benchmark)
-    benchmark_cerca_tutte_uguali(benchmark=args.benchmark)
+    benchmark_insert_random(benchmark=num)
+    benchmark_insert_uguale(benchmark=num)
+    benchmark_delete_random(benchmark=num)
+    benchmark_delete_uguali(benchmark=num)
+    benchmark_cerca_tutte_random(benchmark=num)
+    benchmark_cerca_tutte_uguali(benchmark=num)
     crea_tutti_graphs()

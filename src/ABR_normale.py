@@ -41,20 +41,16 @@ class ABR:
 
     def cerca_tutte(self, chiave):
         """Restituisce il numero totale di occorrenze della chiave."""
-        nodo = libs.search(self, chiave)
-        if nodo is None:
-            return 0
-
-        while True:
-            precedente = libs.predecessore(nodo)
-            if precedente is None or precedente.chiave != chiave:
-                break
-            nodo = precedente
-
         occorrenze = 0
-        while nodo is not None and nodo.chiave == chiave:
-            occorrenze += 1
-            nodo = libs.successore(nodo)
+        nodo = self.radice
+        while nodo is not None:
+            if chiave < nodo.chiave:
+                nodo = nodo.sx
+            elif chiave > nodo.chiave:
+                nodo = nodo.dx
+            else:
+                occorrenze += 1
+                nodo = nodo.dx
         return occorrenze
 
     def delete(self, chiave):

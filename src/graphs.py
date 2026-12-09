@@ -1,7 +1,4 @@
-import re
 from pathlib import Path
-
-import matplotlib
 
 import matplotlib.pyplot as plt
 
@@ -9,148 +6,126 @@ import matplotlib.pyplot as plt
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK_DIR = PROJECT_ROOT / "tests" / "benchmark_data"
 GRAPH_OUTPUT_DIR = PROJECT_ROOT / "tests" / "graphs"
-BENCHMARK_FILES_RANDOM = {
-    "ABR normale": "benchmark_inserimento_random_normale.txt",
-    "ABR booleano": "benchmark_inserimento_random_booleano.txt",
-    "ABR con lista": "benchmark_inserimento_random_list.txt",
+
+# nome nella legenda -> parte finale del nome del file
+VARIANTI = {
+    "ABR normale": "normale",
+    "ABR booleano": "booleano",
+    "ABR con lista": "list",
 }
-BENCHMARK_FILES_UGUALI = {
-    "ABR normale": "benchmark_inserimento_uguali_normale.txt",
-    "ABR booleano": "benchmark_inserimento_uguali_booleano.txt",
-    "ABR con lista": "benchmark_inserimento_uguali_list.txt",
-}
-BENCHMARK_FILES_DELETE_RANDOM = {
-    "ABR normale": "benchmark_delete_random_normale.txt",
-    "ABR booleano": "benchmark_delete_random_booleano.txt",
-    "ABR con lista": "benchmark_delete_random_list.txt",
-}
-BENCHMARK_FILES_DELETE_UGUALI = {
-    "ABR normale": "benchmark_delete_uguali_normale.txt",
-    "ABR booleano": "benchmark_delete_uguali_booleano.txt",
-    "ABR con lista": "benchmark_delete_uguali_list.txt",
-}
-BENCHMARK_FILES_CERCA_RANDOM = {
-    "ABR normale": "benchmark_cerca_tutte_random_normale.txt",
-    "ABR booleano": "benchmark_cerca_tutte_random_booleano.txt",
-    "ABR con lista": "benchmark_cerca_tutte_random_list.txt",
-}
-BENCHMARK_FILES_CERCA_UGUALI = {
-    "ABR normale": "benchmark_cerca_tutte_uguali_normale.txt",
-    "ABR booleano": "benchmark_cerca_tutte_uguali_booleano.txt",
-    "ABR con lista": "benchmark_cerca_tutte_uguali_list.txt",
-}
-BENCHMARK_SCENARIOS = {
+
+# nome scenario -> (inizio del nome dei file, titolo del grafico, etichetta asse x)
+SCENARI = {
     "random": (
-        BENCHMARK_FILES_RANDOM,
-        "benchmark_inserimento_random.png",
-        "Confronto dei tempi di inserimento negli ABR (valori casuali)",
+        "benchmark_inserimento_random",
+        "Tempo di inserimento negli ABR (valori casuali)",
         "Numero di valori inseriti",
     ),
     "uguali": (
-        BENCHMARK_FILES_UGUALI,
-        "benchmark_inserimento_uguali.png",
-        "Confronto dei tempi di inserimento negli ABR (valori tutti uguali)",
+        "benchmark_inserimento_uguali",
+        "Tempo di inserimento negli ABR (valori tutti uguali)",
         "Numero di valori inseriti",
     ),
     "delete_random": (
-        BENCHMARK_FILES_DELETE_RANDOM,
-        "benchmark_delete_random.png",
-        "Confronto dei tempi di cancellazione negli ABR (valori casuali)",
+        "benchmark_delete_random",
+        "Tempo di cancellazione negli ABR (valori casuali)",
         "Numero di valori cancellati",
     ),
     "delete_uguali": (
-        BENCHMARK_FILES_DELETE_UGUALI,
-        "benchmark_delete_uguali.png",
-        "Confronto dei tempi di cancellazione negli ABR (valori tutti uguali)",
+        "benchmark_delete_uguali",
+        "Tempo di cancellazione negli ABR (valori tutti uguali)",
         "Numero di valori cancellati",
     ),
     "cerca_tutte_random": (
-        BENCHMARK_FILES_CERCA_RANDOM,
-        "benchmark_cerca_tutte_random.png",
-        "Confronto dei tempi di cerca_tutte negli ABR (valori casuali)",
+        "benchmark_cerca_tutte_random",
+        "Tempo di cerca_tutte negli ABR (valori casuali)",
         "Numero di operazioni di ricerca",
     ),
     "cerca_tutte_uguali": (
-        BENCHMARK_FILES_CERCA_UGUALI,
-        "benchmark_cerca_tutte_uguali.png",
-        "Confronto dei tempi di cerca_tutte negli ABR (valori tutti uguali)",
+        "benchmark_cerca_tutte_uguali",
+        "Tempo di cerca_tutte negli ABR (valori tutti uguali)",
         "Numero di operazioni di ricerca",
     ),
 }
-BENCHMARK_LINE = re.compile(
-    r"TEMPO:\s*\[([^\]]+)\]\s+VALORI:\s*\[(\d+)\]"
-)
 
 
 def leggi_benchmark(percorso):
-    """Legge un file benchmark e restituisce il tempo medio per dimensione."""
-    tempi = {}
-    with percorso.open(encoding="utf-8") as file:
-        for numero_riga, riga in enumerate(file, start=1):
-            corrispondenza = BENCHMARK_LINE.fullmatch(riga.strip())
-            if corrispondenza is None:
-                raise ValueError(
-                    f"Formato non valido in {percorso}, riga {numero_riga}"
-                )
+    """Legge un file e restituisce due liste: i valori e il tempo medio di ognuno.
 
-            tempo = float(corrispondenza.group(1))
-            valori = int(corrispondenza.group(2))
-            tempi.setdefault(valori, []).append(tempo)
+    Ogni riga del file ha questa forma:  TEMPO: [0.0012] VALORI: [10]
+    """
+    tempi_per_valore = {}
+    file = open(percorso, encoding="utf-8")
+    for riga in file:
+        riga = riga.replace("[", " ").replace("]", " ")
+        pezzi = riga.split()
+        if len(pezzi) != 4:
+            continue
+        tempo = float(pezzi[1])
+        valori = int(pezzi[3])
+        if valori not in tempi_per_valore:
+            tempi_per_valore[valori] = []
+        tempi_per_valore[valori].append(tempo)
+    file.close()
 
-    if not tempi:
-        raise ValueError(f"Il file benchmark è vuoto: {percorso}")
-    medie = {}
-    for valori, misure in sorted(tempi.items()):
-        medie[valori] = sum(misure) / len(misure)
-    return medie
+    lista_valori = sorted(tempi_per_valore)
+    lista_medie = []
+    for valori in lista_valori:
+        misure = tempi_per_valore[valori]
+        lista_medie.append(sum(misure) / len(misure))
+    return lista_valori, lista_medie
 
 
-def crea_grafico(cartella_dati=BENCHMARK_DIR, file_output=None, scenario="random"):
-    """Crea e salva il confronto dei tempi medi dei tre benchmark."""
-    cartella_dati = Path(cartella_dati)
-    if scenario not in BENCHMARK_SCENARIOS:
-        raise ValueError(
-            f"Scenario non valido: {scenario}. "
-            f"Scegli tra: {', '.join(BENCHMARK_SCENARIOS)}"
-        )
+def rendi_cumulativo(tempi):
 
-    file_benchmark, nome_output, titolo, etichetta_x = BENCHMARK_SCENARIOS[scenario]
-    if file_output is None:
-        file_output = GRAPH_OUTPUT_DIR / nome_output
-    else:
-        file_output = Path(file_output)
+    cumulativi = []
+    somma = 0
+    for tempo in tempi:
+        somma = somma + tempo
+        cumulativi.append(somma)
+    return cumulativi
 
-    percorsi = {}
-    for nome, nome_file in file_benchmark.items():
-        percorsi[nome] = cartella_dati / nome_file
+
+def crea_grafico(scenario="random", cartella_dati=BENCHMARK_DIR):
+    """Crea e salva il grafico di uno scenario, con una linea per ogni ABR."""
+    if scenario not in SCENARI:
+        raise ValueError("Scenario non valido: " + scenario)
+
+    prefisso, titolo, etichetta_x = SCENARI[scenario]
+
+    for suffisso in VARIANTI.values():
+        percorso = Path(cartella_dati) / (prefisso + "_" + suffisso + ".txt")
+        if not percorso.exists():
+            print("File mancante, scenario saltato:", percorso)
+            return None
 
     fig, asse = plt.subplots(figsize=(10, 6))
-    for nome, percorso in percorsi.items():
-        medie = leggi_benchmark(percorso)
-        valori = list(medie)
-        tempi = []
-        for valore in valori:
-            tempi.append(medie[valore])
+    for nome, suffisso in VARIANTI.items():
+        percorso = Path(cartella_dati) / (prefisso + "_" + suffisso + ".txt")
+        valori, tempi = leggi_benchmark(percorso)
+        tempi = rendi_cumulativo(tempi)
         asse.plot(valori, tempi, label=nome)
 
     asse.set_title(titolo)
     asse.set_xlabel(etichetta_x)
-    asse.set_ylabel("Tempo medio (s)")
+    asse.set_ylabel("Tempo (s)")
     asse.grid(True, alpha=0.3)
     asse.legend()
     fig.tight_layout()
-    file_output.parent.mkdir(parents=True, exist_ok=True)
+
+    GRAPH_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    file_output = GRAPH_OUTPUT_DIR / (prefisso + ".png")
     fig.savefig(file_output, dpi=150)
     plt.close(fig)
     return file_output
 
+
 def crea_tutti_graphs():
-    for scenario in BENCHMARK_SCENARIOS:
-        percorso_grafico = crea_grafico(scenario=scenario)
-        print(f"Grafico salvato in: {percorso_grafico}")
+    for scenario in SCENARI:
+        percorso_grafico = crea_grafico(scenario)
+        if percorso_grafico is not None:
+            print("Grafico salvato in:", percorso_grafico)
 
 
 if __name__ == "__main__":
-    for scenario in BENCHMARK_SCENARIOS:
-        percorso_grafico = crea_grafico(scenario=scenario)
-        print(f"Grafico salvato in: {percorso_grafico}")
+    crea_tutti_graphs()
