@@ -123,17 +123,18 @@ def crea_grafico(scenario="random", cartella_dati=BENCHMARK_DIR):
     for nome, suffisso in VARIANTI.items():
         percorso = Path(cartella_dati) / (prefisso + "_" + suffisso + ".txt")
         valori, tempi = leggi_benchmark(percorso)
-        tempi = rendi_cumulativo(tempi)
+        if "altezza" not in prefisso and "memoria" not in prefisso:
+            tempi = rendi_cumulativo(tempi)
         asse.plot(valori, tempi, label=nome)
 
     asse.set_title(titolo)
     asse.set_xlabel(etichetta_x)
     if "altezza" in prefisso:
-        asse.set_ylabel("Altezza (cumulativa)")
+        asse.set_ylabel("Altezza")
     elif "memoria" in prefisso:
-        asse.set_ylabel("Memoria (byte, cumulativa)")
+        asse.set_ylabel("Memoria (byte)")
     else:
-        asse.set_ylabel("Tempo (s)")
+        asse.set_ylabel("Tempo (s, cumulativo)")
     asse.grid(True, alpha=0.3)
     asse.legend()
     fig.tight_layout()
