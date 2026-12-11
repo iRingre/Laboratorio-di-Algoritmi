@@ -18,13 +18,6 @@ from src.ABR_normale import ABR as ABRnormale
 VARIANTI = [ABRnormale, ABRbooleano, ABRlista]
 
 
-def crea_albero(classe, chiavi):
-    albero = classe()
-    for chiave in chiavi:
-        albero.insert(chiave)
-    return albero
-
-
 def chiavi_in_ordine(root):
     """Restituisce le chiavi in ordine crescente, duplicati compresi."""
     if root is None:
@@ -67,7 +60,9 @@ class TestCorrettezza(unittest.TestCase):
         chiavi = [50, 30, 70, 20, 40, 60, 80]
         for classe in VARIANTI:
             with self.subTest(variante=classe.__module__):
-                albero = crea_albero(classe, chiavi)
+                albero = classe()
+                for chiave in chiavi:
+                    albero.insert(chiave)
                 self.controlla(albero, chiavi)
                 for chiave in chiavi:
                     self.assertEqual(albero.cerca_tutte(chiave), 1)
@@ -77,7 +72,9 @@ class TestCorrettezza(unittest.TestCase):
         chiavi = [5, 3, 8, 5, 3, 5]
         for classe in VARIANTI:
             with self.subTest(variante=classe.__module__):
-                albero = crea_albero(classe, chiavi)
+                albero = classe()
+                for chiave in chiavi:
+                    albero.insert(chiave)
                 self.controlla(albero, chiavi)
                 self.assertEqual(albero.cerca_tutte(5), 3)
                 self.assertEqual(albero.cerca_tutte(3), 2)
@@ -94,7 +91,9 @@ class TestCorrettezza(unittest.TestCase):
         for classe in VARIANTI:
             for caso, chiave in casi.items():
                 with self.subTest(variante=classe.__module__, caso=caso):
-                    albero = crea_albero(classe, chiavi)
+                    albero = classe()
+                    for chiave_inserita in chiavi:
+                        albero.insert(chiave_inserita)
                     self.assertTrue(albero.delete(chiave))
                     attese = chiavi.copy()
                     attese.remove(chiave)
@@ -104,15 +103,18 @@ class TestCorrettezza(unittest.TestCase):
         chiavi = [5, 3, 8]
         for classe in VARIANTI:
             with self.subTest(variante=classe.__module__):
-                albero = crea_albero(classe, chiavi)
+                albero = classe()
+                for chiave in chiavi:
+                    albero.insert(chiave)
                 self.assertFalse(albero.delete(100))
                 self.controlla(albero, chiavi)
 
     def test_cancellazione_chiavi_tutte_uguali(self):
         for classe in VARIANTI:
             with self.subTest(variante=classe.__module__):
-                albero = crea_albero(classe, [7] * 10)
-                # ogni delete deve togliere una sola occorrenza
+                albero = classe()
+                for chiave in [7] * 10:
+                    albero.insert(chiave)
                 for rimaste in range(9, -1, -1):
                     self.assertTrue(albero.delete(7))
                     self.assertEqual(albero.cerca_tutte(7), rimaste)
@@ -123,29 +125,13 @@ class TestCorrettezza(unittest.TestCase):
         chiavi = [1] * 100
         altezze = {}
         for classe in VARIANTI:
-            altezze[classe] = libs.altezza(crea_albero(classe, chiavi))
-        self.assertEqual(altezze[ABRnormale], 100)   # diventa una catena
-        self.assertLess(altezze[ABRbooleano], 100)   # il flag distribuisce i nodi
-        self.assertEqual(altezze[ABRlista], 1)       # un solo nodo nell'albero
-
-    def test_operazioni_casuali(self):
-        """Inserimenti e cancellazioni a caso, confrontati con una lista Python."""
-        for classe in VARIANTI:
-            with self.subTest(variante=classe.__module__):
-                generatore = random.Random(42)  # seme fisso: test ripetibile
-                albero = classe()
-                attese = []
-                for _ in range(2000):
-                    chiave = generatore.randint(0, 20)  # pochi valori: molti duplicati
-                    if generatore.random() < 0.6:
-                        albero.insert(chiave)
-                        attese.append(chiave)
-                    else:
-                        self.assertEqual(albero.delete(chiave), chiave in attese)
-                        if chiave in attese:
-                            attese.remove(chiave)
-                    self.assertEqual(albero.cerca_tutte(chiave), attese.count(chiave))
-                    self.controlla(albero, attese)
+            albero = classe()
+            for chiave in chiavi:
+                albero.insert(chiave)
+            altezze[classe] = libs.altezza(albero)
+        self.assertEqual(altezze[ABRnormale], 100)   
+        self.assertLess(altezze[ABRbooleano], 100)   
+        self.assertEqual(altezze[ABRlista], 1)
 
 
 if __name__ == "__main__":

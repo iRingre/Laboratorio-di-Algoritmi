@@ -23,33 +23,35 @@ class ABR:
     def insert(self, chiave):
         """Inserisce un nuovo nodo con chiave e se la chiave è gia presente la inserisce in base ad un flag booleano"""
         nuovo = Node(chiave)
-        curn = self.radice
-        curp = None
-        self.n +=1
-        sx_dx = False
-        if self.radice == None:
+        corrente = self.radice
+        padre = None
+        self.n += 1
+        vai_a_sinistra = False
+        if self.radice is None:
             self.radice = nuovo
             return
         
-        while curn != None:
-            curp = curn
+        while corrente is not None:
+            padre = corrente
             
-            if nuovo.chiave < curn.chiave:
-                sx_dx = True
-            elif nuovo.chiave > curn.chiave: 
-                sx_dx = False
+            if nuovo.chiave < corrente.chiave:
+                vai_a_sinistra = True
+            elif nuovo.chiave > corrente.chiave:
+                vai_a_sinistra = False
             else:
-                sx_dx = curn.dupl
-                curn.change() 
+                vai_a_sinistra = corrente.dupl
+                corrente.change()
                 
-            if sx_dx == True:
-                curn = curn.sx
-            else: curn = curn.dx
+            if vai_a_sinistra:
+                corrente = corrente.sx
+            else:
+                corrente = corrente.dx
             
-        nuovo.p=curp
-        if sx_dx == True:
-            curp.sx = nuovo
-        else: curp.dx = nuovo
+        nuovo.p = padre
+        if vai_a_sinistra:
+            padre.sx = nuovo
+        else:
+            padre.dx = nuovo
 
     def cerca_tutte(self, chiave):
         """Restituisce il numero totale di occorrenze della chiave."""
