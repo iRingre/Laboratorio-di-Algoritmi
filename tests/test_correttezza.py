@@ -1,9 +1,3 @@
-"""Test di correttezza delle tre varianti di ABR.
-
-Si eseguono dalla cartella principale del progetto con:
-    python tests/test_correttezza.py
-"""
-import random
 import sys
 import unittest
 from pathlib import Path

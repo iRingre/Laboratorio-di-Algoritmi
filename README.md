@@ -1,7 +1,5 @@
 # Progetto di Laboratorio di Algoritmi
 
-Testo della consegna riscritto in forma chiara
-
 ## Esercizio 1: Gestione delle chiavi duplicate in un ABR
 
 **Obiettivo.** Confrontare tre strategie per gestire chiavi duplicate in un albero binario di ricerca (ABR):
