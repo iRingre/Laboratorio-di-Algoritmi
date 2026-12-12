@@ -32,7 +32,7 @@ def benchmark_insert_random(n = 10, p = 10, ripetuti = 100, benchmark = int):
                 tbool = ABRbooleano()
                 tlist = ABRlist()
                 for _ in range(n):
-                    valori.append(random.randint(0,1000))
+                    valori.append(random.randint(0,10000))
 
                 start = time.perf_counter()
                 for valore in valori:
@@ -435,7 +435,7 @@ if __name__ == "__main__":
     rip= (int)(args.r)
 
     BENCHMARK_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    benchmark_insert_random(ripetuti=rip,benchmark=num)
+    benchmark_insert_random(benchmark=num)
     benchmark_insert_uguale(ripetuti=rip,benchmark=num)
     benchmark_delete_random(ripetuti=rip,benchmark=num)
     benchmark_delete_uguali(ripetuti=rip,benchmark=num)

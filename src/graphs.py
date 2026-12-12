@@ -8,14 +8,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK_DIR = PROJECT_ROOT / "tests" / "benchmark_data"
 GRAPH_OUTPUT_DIR = PROJECT_ROOT / "tests" / "graphs"
 
-# nome nella legenda -> parte finale del nome del file
 VARIANTI = {
     "ABR normale": "normale",
     "ABR booleano": "booleano",
     "ABR con lista": "list",
 }
 
-# nome scenario -> (inizio del nome dei file, titolo del grafico, etichetta asse x)
 SCENARI = {
     "random": (
         "benchmark_inserimento_random",
@@ -80,8 +78,6 @@ def leggi_benchmark(percorso):
     for riga in file:
         riga = riga.replace("[", " ").replace("]", " ")
         pezzi = riga.split()
-        if len(pezzi) != 4:
-            continue
         tempo = float(pezzi[1])
         valori = int(pezzi[3])
         if valori not in tempi_per_valore:
@@ -141,7 +137,7 @@ def crea_grafico(scenario="random", cartella_dati=BENCHMARK_DIR):
     fig.tight_layout()
 
     GRAPH_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    file_output = GRAPH_OUTPUT_DIR / (prefisso + ".pdf")
+    file_output = GRAPH_OUTPUT_DIR / (prefisso + ".png")
     fig.savefig(file_output, dpi=150)
     plt.close(fig)
     return file_output

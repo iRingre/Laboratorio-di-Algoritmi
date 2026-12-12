@@ -42,6 +42,8 @@ python tests/benchmark.py --n N --r R
 Esempio completo:
 python tests/benchmark.py --n 1000 --r 100
 
+Questo esempio è stato utilizzato per generare i grafici presenti sulla relazione.
+
 I valori predefiniti corrispondono a circa 100 punti, ripetuti 100 volte.
 L'esecuzione completa puo' richiedere molto tempo.
 
