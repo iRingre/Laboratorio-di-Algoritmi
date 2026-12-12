@@ -26,11 +26,11 @@ class TestCorrettezza(unittest.TestCase):
 
     def controlla(self, albero, attese):
         """Controlla che l'albero contenga esattamente le chiavi attese."""
-        # Se la visita simmetrica e' ordinata, la proprieta' di ABR e' rispettata
+        
         self.assertEqual(chiavi_in_ordine(albero.radice), sorted(attese))
         self.assertEqual(albero.n, len(attese))
 
-        # I puntatori al padre devono essere coerenti (li usa successore)
+        
         if albero.radice is not None:
             self.assertIsNone(albero.radice.p)
             pila = [albero.radice]

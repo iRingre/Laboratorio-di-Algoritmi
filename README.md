@@ -1,5 +1,76 @@
 # Progetto di Laboratorio di Algoritmi
 
+## Studente
+
+Ringressi, Leonardo, 7120660
+
+## Come eseguire il progetto
+
+Posizionarsi nella radice del progetto e installare le dipendenze:
+
+```powershell
+cd C:\percorso\Laboratorio-di-Algoritmi
+python -m pip install -r requirements.txt
+```
+
+### Verifica degli ABR
+
+Per eseguire i test di correttezza delle tre implementazioni degli alberi binari di ricerca:
+
+```powershell
+python tests/test_correttezza.py -v
+```
+
+I test verificano inserimento, cancellazione, ricerca delle occorrenze, altezza e gestione delle chiavi duplicate.
+
+### Esperimenti e risultati
+
+Il programma principale degli esperimenti si avvia con:
+
+```powershell
+python tests/benchmark.py
+```
+
+E possibile impostare la dimensione approssimativa dei dati e il numero di ripetizioni:
+
+```powershell
+python tests/benchmark.py --n N --r R
+```
+
+- `--n N` indica il valore massimo approssimativo della dimensione dei dati. Il valore viene diviso per 10 per determinare il numero di punti di benchmark.
+- `--r R` indica il numero di ripetizioni di ciascuna operazione in ogni punto. Il valore predefinito e' 100.
+
+Esempio completo:
+
+```powershell
+python tests/benchmark.py --n 1000 --r 100
+```
+
+Per una prova rapida:
+
+```powershell
+python tests/benchmark.py --n 100 --r 10
+```
+
+Lo script esegue benchmark su inserimento, cancellazione, ricerca, altezza e memoria
+per valori casuali e tutti uguali nelle tre varianti di ABR.
+
+I risultati numerici vengono salvati in `tests/benchmark_data/`. Al termine degli
+esperimenti vengono generati automaticamente i grafici PDF in `tests/graphs/`.
+
+Per rigenerare esclusivamente i grafici:
+
+```powershell
+python src/graphs.py
+```
+
+### Notebook di ordinamento
+
+Aprire `confronto_ordinamento.ipynb` in Jupyter Notebook o JupyterLab, quindi
+selezionare **Kernel -> Restart & Run All**. Il notebook genera dati casuali,
+esegue gli esperimenti e visualizza i risultati degli algoritmi selection sort
+e quicksort.
+
 ## Esercizio 1: Gestione delle chiavi duplicate in un ABR
 
 **Obiettivo.** Confrontare tre strategie per gestire chiavi duplicate in un albero binario di ricerca (ABR):
