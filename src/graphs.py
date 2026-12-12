@@ -1,5 +1,6 @@
 from pathlib import Path
-
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 
@@ -140,7 +141,7 @@ def crea_grafico(scenario="random", cartella_dati=BENCHMARK_DIR):
     fig.tight_layout()
 
     GRAPH_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    file_output = GRAPH_OUTPUT_DIR / (prefisso + ".png")
+    file_output = GRAPH_OUTPUT_DIR / (prefisso + ".pdf")
     fig.savefig(file_output, dpi=150)
     plt.close(fig)
     return file_output

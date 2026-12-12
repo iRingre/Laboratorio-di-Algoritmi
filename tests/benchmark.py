@@ -17,7 +17,7 @@ from src.ABR_normale import ABR as ABRnorm
 from src.graphs import crea_tutti_graphs
 
 
-def benchmark_insert_random(n = 10, p = 10, ripetuti = 500, benchmark = int):
+def benchmark_insert_random(n = 10, p = 10, ripetuti = 100, benchmark = int):
     """Parametri: `n` numero di valori che inizialmente verrano inseriti, successivamente implementati di `p`, `ripetuti` numero di ripetizioni di ogni inserimento con `n` valori, `benchmark` numero totale di benchmarck che andranno eseguiti
     \nfinzione che si occupa di srivere nei file `benchmark_inserimento_random_xxx.txt` il tempo di inserimento di `n` valori nelle varie impelementazioni di alberi binari.\n
     I valori 
@@ -184,7 +184,7 @@ def benchmark_insert_uguale(n=10, p = 10, ripetuti = 100, benchmark= int):
             n += p
 
 
-def benchmark_cerca_tutte_random(n=10, p=10, ripetuti=100, benchmark=int):
+def benchmark_cerca_tutte_random(n=10, p=10, ripetuti=20, benchmark=int):
     BENCHMARK_DATA_DIR.mkdir(parents=True, exist_ok=True)
     with open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_random_normale.txt", "w", encoding="utf-8") as file_normale, \
      open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_random_booleano.txt", "w", encoding="utf-8") as file_booleano, \
@@ -229,7 +229,7 @@ def benchmark_cerca_tutte_random(n=10, p=10, ripetuti=100, benchmark=int):
             n += p
 
 
-def benchmark_cerca_tutte_uguali(n=10, p=10, ripetuti=100, benchmark=int):
+def benchmark_cerca_tutte_uguali(n=10, p=10, ripetuti=20, benchmark=int):
     BENCHMARK_DATA_DIR.mkdir(parents=True, exist_ok=True)
     with open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_uguali_normale.txt", "w", encoding="utf-8") as file_normale, \
      open(BENCHMARK_DATA_DIR / "benchmark_cerca_tutte_uguali_booleano.txt", "w", encoding="utf-8") as file_booleano, \
@@ -428,19 +428,21 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=1000)
+    parser.add_argument("--r", type=int, default=100)
     args = parser.parse_args()
 
     num =(int) (args.n/10)
+    rip= (int)(args.r)
 
     BENCHMARK_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    benchmark_insert_random(benchmark=num)
-    benchmark_insert_uguale(benchmark=num)
-    benchmark_delete_random(benchmark=num)
-    benchmark_delete_uguali(benchmark=num)
-    benchmark_cerca_tutte_random(benchmark=num)
-    benchmark_cerca_tutte_uguali(benchmark=num)
-    benchmark_altezza_random(benchmark=num)
-    benchmark_altezza_uguali(benchmark=num)
+    benchmark_insert_random(ripetuti=rip,benchmark=num)
+    benchmark_insert_uguale(ripetuti=rip,benchmark=num)
+    benchmark_delete_random(ripetuti=rip,benchmark=num)
+    benchmark_delete_uguali(ripetuti=rip,benchmark=num)
+    benchmark_cerca_tutte_random(ripetuti=rip,benchmark=num)
+    benchmark_cerca_tutte_uguali(ripetuti=rip,benchmark=num)
+    benchmark_altezza_random(ripetuti=rip,benchmark=num)
+    benchmark_altezza_uguali(ripetuti=rip,benchmark=num)
     benchmark_memoria_random(benchmark=num)
     benchmark_memoria_uguali(benchmark=num)
     crea_tutti_graphs()
